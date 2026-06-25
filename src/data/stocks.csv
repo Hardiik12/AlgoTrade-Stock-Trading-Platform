@@ -1,0 +1,11 @@
+StockID,Name,Sector,Price,Volume
+101,TCS,IT,3500,12000
+102,Infosys,IT,1800,15000
+103,Reliance,Energy,2800,9000
+104,HDFC,Banking,1650,18000
+105,ONGC,Oil,210,25000
+106,Wipro,IT,450,22000
+107,ICICI,Banking,1250,17000
+108,SBI,Banking,780,20000
+109,Asian Paints,Consumer,3200,6000
+110,Adani Ports,Infrastructure,1450,8000
