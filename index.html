@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlgoTrade - Stock Trading & Algorithm Simulation Platform</title>
+  <meta name="description" content="Real-time stock market simulation, AI recommendations, portfolio optimization with Knapsack DP, and DSA algorithm sandbox." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-icon">📈</span>
+        <span>AlgoTrade</span>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" onclick="switchTab('dashboard')">Dashboard</button>
+        <button class="nav-btn" onclick="switchTab('analytics')">Market Analytics</button>
+        <button class="nav-btn" onclick="switchTab('terminal')">Trade Terminal</button>
+        <button class="nav-btn" onclick="switchTab('optimizer')">Knapsack Optimizer</button>
+        <button class="nav-btn" onclick="switchTab('dsa')">DSA Sandbox</button>
+        <button class="nav-btn" onclick="switchTab('report')">Analytics Report</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Live Stock Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- Generated dynamically in JS -->
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main>
+
+    <!-- 1. DASHBOARD TAB -->
+    <section id="dashboard" class="tab-content active">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Stock Market Dashboard</h1>
+          <p class="subtitle">Real-time market simulation, stock tickers, and AI signals</p>
+        </div>
+        <button class="btn" onclick="refreshMarketSim()">
+          <span>🔄</span> Refresh Market Prices
+        </button>
+      </div>
+
+      <!-- Top Metrics -->
+      <div class="grid-4">
+        <div class="card metric-card">
+          <span class="metric-label">Market Index (NIFTY/S&P)</span>
+          <span class="metric-value" id="metricIndex">18,450.25</span>
+          <span class="metric-badge badge-bullish" id="metricIndexBadge">+1.42% Bullish</span>
+        </div>
+        <div class="card metric-card">
+          <span class="metric-label">Active Stocks Tracked</span>
+          <span class="metric-value" id="metricStockCount">6</span>
+          <span class="metric-badge badge-neutral">Live Feed</span>
+        </div>
+        <div class="card metric-card">
+          <span class="metric-label">Top Gainers</span>
+          <span class="metric-value" id="metricTopGainer">TCS (+3.8%)</span>
+          <span class="metric-badge badge-bullish">Technology</span>
+        </div>
+        <div class="card metric-card">
+          <span class="metric-label">Trader Net Worth</span>
+          <span class="metric-value" id="metricNetWorth">₹50,000.00</span>
+          <span class="metric-badge badge-bullish">Cash: ₹50,000.00</span>
+        </div>
+      </div>
+
+      <!-- Main Stock Table & Chart -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="section-header" style="margin-bottom:0.75rem;">
+            <h3 style="font-size:1.1rem;">Market Overview</h3>
+            <input type="text" id="stockSearchInput" placeholder="Search stock or sector..." oninput="filterStockTable()" style="padding:0.4rem 0.8rem; font-size:0.85rem;" />
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stock</th>
+                  <th>Sector</th>
+                  <th>Price</th>
+                  <th>Change</th>
+                  <th>P/E Ratio</th>
+                  <th>AI Signal</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="stockTableBody">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Selected Stock Performance Chart -->
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:0.5rem;" id="chartStockTitle">Reliance (RELIANCE) History</h3>
+          <p class="subtitle" style="margin-bottom:1rem;">Real-time price trend simulation</p>
+          <div class="canvas-container">
+            <canvas id="stockChartCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MARKET ANALYTICS TAB -->
+    <section id="analytics" class="tab-content">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Market Analytics & Sector Breakdown</h1>
+          <p class="subtitle">In-depth valuation metrics, market cap distribution, and volatility analysis</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;">Sector Weightage & Performance</h3>
+          <div class="canvas-container" style="height: 300px;">
+            <canvas id="sectorChartCanvas"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;">AI Market Recommendation Summary</h3>
+          <div id="aiSummaryList" style="display:flex; flex-direction:column; gap:0.75rem;">
+            <!-- AI Recommendation cards inserted via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TRADE TERMINAL TAB -->
+    <section id="terminal" class="tab-content">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Trader Portfolio & Order Execution</h1>
+          <p class="subtitle">Execute buy/sell orders and track your real-time holdings</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Order Placement Form -->
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;">Order Placement Terminal</h3>
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div>
+              <label style="font-size:0.85rem; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">Select Stock</label>
+              <select id="tradeStockSelect" style="width:100%;">
+                <!-- Dynamic options -->
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.85rem; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">Order Type</label>
+              <select id="tradeTypeSelect" style="width:100%;">
+                <option value="BUY">BUY Order</option>
+                <option value="SELL">SELL Order</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.85rem; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">Quantity</label>
+              <input type="number" id="tradeQuantity" value="5" min="1" style="width:100%;" />
+            </div>
+            <button class="btn" style="width:100%; justify-content:center;" onclick="executeTradeOrder()">
+              Execute Order
+            </button>
+            <div id="tradeMessage" style="font-size:0.85rem; text-align:center;"></div>
+          </div>
+        </div>
+
+        <!-- Portfolio Holdings -->
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;">Current Holdings</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stock</th>
+                  <th>Quantity</th>
+                  <th>Avg Price</th>
+                  <th>Current Value</th>
+                </tr>
+              </thead>
+              <tbody id="holdingsTableBody">
+                <!-- Holdings populating via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KNAPSACK OPTIMIZER TAB -->
+    <section id="optimizer" class="tab-content">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Dynamic Programming Portfolio Optimizer</h1>
+          <p class="subtitle">Maximize potential return within a defined investment budget using Knapsack DP</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="input-group" style="align-items:center;">
+          <label style="font-weight:600;">Investment Budget (₹):</label>
+          <input type="number" id="knapsackBudget" value="25000" step="1000" style="width:200px;" />
+          <button class="btn" onclick="runKnapsackOptimization()">
+            Run Knapsack Optimizer
+          </button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;">Optimized Portfolio Allocation</h3>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stock</th>
+                  <th>Allocated Qty</th>
+                  <th>Cost per Unit</th>
+                  <th>Total Cost</th>
+                  <th>Expected ROI</th>
+                </tr>
+              </thead>
+              <tbody id="knapsackTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;">Optimization Metrics</h3>
+          <div style="display:flex; flex-direction:column; gap:1rem;">
+            <div>
+              <span class="metric-label">Total Allocated Capital</span>
+              <div class="metric-value" id="optTotalSpent">₹0.00</div>
+            </div>
+            <div>
+              <span class="metric-label">Expected Profit / Gain</span>
+              <div class="metric-value" style="color:var(--bullish);" id="optExpectedGain">₹0.00</div>
+            </div>
+            <div>
+              <span class="metric-label">Remaining Unallocated Budget</span>
+              <div class="metric-value" id="optRemainingBudget">₹25,000.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DSA SANDBOX TAB -->
+    <section id="dsa" class="tab-content">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Data Structures & Algorithms Sandbox</h1>
+          <p class="subtitle">Interactive visualizers for Trees, Graphs, Sorting, DP, and Range Queries</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="dsa-controls">
+          <label style="font-weight:600;">Select Algorithm:</label>
+          <select id="dsaSelect" onchange="changeDsaModule()">
+            <option value="bst">Binary Search Tree (BST)</option>
+            <option value="avl">AVL Tree (Self-Balancing)</option>
+            <option value="dijkstra">Graph Shortest Path (Dijkstra)</option>
+            <option value="sorting">QuickSort & MergeSort Visualizer</option>
+            <option value="fenwick">Fenwick Tree (Binary Indexed Tree)</option>
+          </select>
+          <input type="text" id="dsaInputVal" placeholder="Enter value (e.g. 45)" style="width:180px;" />
+          <button class="btn" onclick="executeDsaAction('insert')">Insert / Execute</button>
+          <button class="btn btn-secondary" onclick="executeDsaAction('reset')">Reset Data</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;" id="dsaCanvasTitle">BST Visualizer</h3>
+          <div class="canvas-container" style="height: 350px;">
+            <canvas id="dsaCanvas"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.1rem; margin-bottom:1rem;">Execution Log & Traversal</h3>
+          <div class="dsa-output" id="dsaLogOutput">
+            Select an algorithm and insert values to see execution steps.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. REPORT GENERATOR TAB -->
+    <section id="report" class="tab-content">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Analytics & Transaction Report</h1>
+          <p class="subtitle">Formatted report summary of active market stocks, portfolio, and transactions</p>
+        </div>
+        <button class="btn" onclick="downloadReportTxt()">
+          <span>📥</span> Export Report TXT
+        </button>
+      </div>
+
+      <div class="card">
+        <pre id="reportPreBlock" style="font-family:var(--font-mono); font-size:0.85rem; color:#c7d2fe; white-space:pre-wrap; background:var(--bg-secondary); padding:1.5rem; border-radius:var(--radius-md); overflow-x:auto;">
+<!-- Generated report text inserted via JS -->
+        </pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>AlgoTrade © 2026 — Built with Java, PostgreSQL & Modern Web Technologies | Hosted on GitHub Pages</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
