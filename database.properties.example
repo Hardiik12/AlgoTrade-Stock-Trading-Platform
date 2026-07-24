@@ -1,0 +1,6 @@
+# PostgreSQL Configuration Example
+# Copy this file to database.properties and update credentials as needed
+
+db.url=jdbc:postgresql://localhost:5432/algotrade
+db.user=your_db_username
+db.password=your_db_password
